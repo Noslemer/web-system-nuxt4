@@ -1,0 +1,57 @@
+<template>
+  <v-app>
+    <v-app-bar :elevation="2">
+      <template v-slot:prepend>
+        <v-app-bar-nav-icon></v-app-bar-nav-icon>
+      </template>
+
+      <v-app-bar-title>Application Bar</v-app-bar-title>
+    </v-app-bar>
+
+    <v-navigation-drawer expand-on-hover permanent rail>
+      <v-list>
+        <v-list-item
+          prepend-avatar="https://randomuser.me/api/portraits/women/85.jpg"
+          subtitle="Remelson_88@gmailcom"
+          title="Remelson S. Cunan"
+        ></v-list-item>
+      </v-list>
+
+      <v-divider></v-divider>
+
+      <v-list density="compact" nav>
+        <v-list-item
+          prepend-icon="mdi-view-dashboard"
+          title="dashboard"
+          to="/"
+        ></v-list-item>
+        <v-list-item
+          prepend-icon="mdi-store"
+          title="inventory"
+          to="/inventory"
+        ></v-list-item>
+        <v-list-item
+          prepend-icon="mdi-account-multiple"
+          title="categories"
+          to="/categories"
+        ></v-list-item>
+        <v-list-item
+          prepend-icon="mdi-star"
+          title="supplier"
+          to="/supplier"
+        ></v-list-item>
+      </v-list>
+    </v-navigation-drawer>
+
+
+
+    <v-main>
+      <v-container>
+        <slot />
+      </v-container>
+    </v-main>
+  </v-app>
+</template>
+<script setup>
+const drawer = ref(true)
+</script>
